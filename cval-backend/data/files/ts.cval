@@ -1,0 +1,9 @@
+scene
+  objects
+    type sphere
+      position  0 0.5 0.15
+      scale
+        width  0.5
+        height  0.5
+        depth  0.5
+      color r 0.5 g 0.5 b 0.5

@@ -1,0 +1,52 @@
+// CVAL (Code-to-Visual Alchemy Language) Grammar
+// YAML-подобный синтаксис для описания 2D/3D сцен
+
+// Основные правила
+WHITESPACE = _{ " " | "\t" }
+COMMENT = _{ "#" ~ (!NEWLINE ~ ANY)* }
+
+// Базовые типы
+integer = @{ "-"? ~ ASCII_DIGIT+ }
+float = @{ "-"? ~ ASCII_DIGIT+ ~ "." ~ ASCII_DIGIT+ }
+string = @{ "\"" ~ (!"\"" ~ ANY)* ~ "\"" }
+boolean = @{ "true" | "false" }
+null = @{ "null" }
+
+// Идентификаторы
+identifier = @{ (ASCII_ALPHA | "_") ~ (ASCII_ALPHANUMERIC | "_")* }
+
+// Значения
+value = _{ object | array | string | float | integer | boolean | null | reference }
+reference = { "@" ~ identifier }
+
+// Массивы
+array = { "[" ~ (value ~ ("," ~ value)*)? ~ "]" }
+
+// Объекты и свойства
+property = { identifier ~ ":" ~ value }
+object = { "{" ~ (property ~ ("," ~ property)*)? ~ "}" }
+
+// Индентация
+indent = _{ "\t" | "  " }
+indentation = @{ indent* }
+
+// Элементы сцены
+scene_element = {
+    indentation ~ identifier ~ ":" ~ (object | array | string | float | integer | boolean | null | reference) ~ NEWLINE
+}
+
+// Блоки
+block = {
+    indentation ~ identifier ~ ":" ~ NEWLINE ~
+    (indentation ~ indent ~ scene_element)+
+}
+
+// Корневые элементы
+root_element = _{ block | scene_element }
+
+// Сцена
+scene = {
+    SOI ~
+    root_element* ~
+    EOI
+}

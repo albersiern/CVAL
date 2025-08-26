@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CVAL Backend API</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        code {
+            background-color: #f5f5f5;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+        pre {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        .endpoint {
+            margin-bottom: 30px;
+        }
+        .method {
+            font-weight: bold;
+            color: #0066cc;
+        }
+    </style>
+</head>
+<body>
+    <h1>CVAL Backend API</h1>
+    <p>Добро пожаловать в API для работы с CVAL-файлами. Ниже приведены доступные эндпоинты:</p>
+
+    <div class="endpoint">
+        <h2>Получить список всех файлов</h2>
+        <p><span class="method">GET</span> <code>/api/cval-files</code></p>
+        <p>Возвращает список всех CVAL-файлов в базе данных.</p>
+        <p>Пример ответа:</p>
+        <pre>[
+  {
+    "id": 1,
+    "name": "example.cval",
+    "content": "# CVAL file content...",
+    "binary_data": null,
+    "created_at": "2023-06-30T12:00:00",
+    "updated_at": "2023-06-30T12:00:00"
+  }
+]</pre>
+    </div>
+
+    <div class="endpoint">
+        <h2>Получить файл по имени</h2>
+        <p><span class="method">GET</span> <code>/api/cval-files/{name}</code></p>
+        <p>Возвращает CVAL-файл по его имени.</p>
+        <p>Пример ответа:</p>
+        <pre>{
+  "id": 1,
+  "name": "example.cval",
+  "content": "# CVAL file content...",
+  "binary_data": null,
+  "created_at": "2023-06-30T12:00:00",
+  "updated_at": "2023-06-30T12:00:00"
+}</pre>
+    </div>
+
+    <div class="endpoint">
+        <h2>Создать новый файл</h2>
+        <p><span class="method">POST</span> <code>/api/cval-files</code></p>
+        <p>Создает новый CVAL-файл.</p>
+        <p>Пример запроса:</p>
+        <pre>{
+  "name": "new-file.cval",
+  "content": "# New CVAL file content...",
+  "binary_data": null
+}</pre>
+    </div>
+
+    <div class="endpoint">
+        <h2>Обновить файл</h2>
+        <p><span class="method">PUT</span> <code>/api/cval-files/{name}</code></p>
+        <p>Обновляет существующий CVAL-файл.</p>
+        <p>Пример запроса:</p>
+        <pre>{
+  "content": "# Updated CVAL file content...",
+  "binary_data": null
+}</pre>
+    </div>
+
+    <div class="endpoint">
+        <h2>Удалить файл</h2>
+        <p><span class="method">DELETE</span> <code>/api/cval-files/{name}</code></p>
+        <p>Удаляет CVAL-файл по его имени.</p>
+    </div>
+</body>
+</html>

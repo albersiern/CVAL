@@ -1,0 +1,63 @@
+.tabs-container {
+  display: flex;
+  overflow-x: auto;
+  background-color: #1e1e1e;
+  border-bottom: 1px solid #333;
+}
+
+.tab {
+  padding: 8px 16px;
+  background-color: #252525;
+  border-right: 1px solid #333;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  min-width: 120px;
+  max-width: 200px;
+  position: relative;
+}
+
+.tab.active {
+  background-color: #2d2d2d;
+  border-bottom: 2px solid #0078d7;
+}
+
+.tab span {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tab-actions {
+  display: flex;
+  align-items: center;
+}
+
+.close-tab {
+  background: none;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 0 4px;
+  margin-left: 8px;
+}
+
+.close-tab:hover {
+  color: #fff;
+}
+
+.delete-file {
+  background: none;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 0 4px;
+  margin-left: 8px;
+}
+
+.delete-file:hover {
+  color: #ff5252;
+}

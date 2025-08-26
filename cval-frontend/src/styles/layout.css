@@ -1,0 +1,96 @@
+/* Стили для переключения макета */
+.content-layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.content-layout.horizontal {
+  flex-direction: row;
+}
+
+.content-layout.vertical {
+  flex-direction: column;
+}
+
+/* Стили для кнопки переключения макета */
+.layout-toggle {
+  background-color: #313244;
+  color: #cdd6f4;
+  border: none;
+  border-radius: 4px;
+  padding: 5px 10px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.layout-toggle:hover {
+  background-color: #45475a;
+}
+
+/* Стили для предпросмотра сцены */
+.cval-preview {
+  background-color: #181825;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 200px;
+  flex: 1;
+}
+
+.content-layout.horizontal .cval-preview {
+  margin-left: 1rem;
+  width: 50%;
+}
+
+.content-layout.vertical .cval-preview {
+  margin-top: 1rem;
+  height: 40%;
+}
+
+.content-layout.horizontal .cval-editor {
+  width: 50%;
+}
+
+.content-layout.vertical .cval-editor {
+  height: 60%;
+}
+
+.preview-header {
+  background-color: #313244;
+  padding: 8px 16px;
+  border-bottom: 1px solid #45475a;
+}
+
+.preview-header h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: normal;
+}
+
+.preview-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scene-placeholder {
+  color: #6c7086;
+  text-align: center;
+}
+
+/* Стили для статуса сохранения */
+.save-status {
+  margin-left: 10px;
+  color: #a6e3a1;
+  font-size: 14px;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

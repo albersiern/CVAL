@@ -1,0 +1,9 @@
+scene
+  objects
+    type cube
+      position 0 0 0
+      scale
+        width 1
+        height 2
+        depth 4
+      color #00ff00

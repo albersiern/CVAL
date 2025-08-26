@@ -1,0 +1,47 @@
+scene
+  parameters
+    position  0 0 0
+    scale
+      width  1
+      height  1
+      depth  1
+  objects
+    cube
+      position  0 0 0  
+      scale
+        width  1
+        height  1
+        depth  1
+      color
+        red  1
+        green  0
+        blue  0  
+      modifiers
+        pulse
+          frequency  2.0
+          shader
+            type  glsl
+            code
+              void mainImage(out vec4 fragColor, in vec2 fragCoord)
+                vec2 uv = fragCoord/iResolution.xy
+                fragColor = vec4(uv, 0.5 + 0.5*sin(iTime), 1.0)
+          texture
+            type  none
+          shadow
+            enabled  true
+            intensity  0.5
+          border
+            color
+              red  0
+              green  0
+              blue  0  
+            size  0.1
+            position  outline 
+      radius  0.2  
+  lights
+    point
+      position  10 10 10
+      color
+        red  1
+        green  0.8
+        blue  0.8
